@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Müller Elektrotechnik | Elektriker-Meisterbetrieb Salzgitter (Demo)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'dark':    '#0f172a',
+                        'dark2':   '#1e293b',
+                        'accent':  '#f59e0b',
+                        'accentl': '#fcd34d',
+                        'cyan':    '#06b6d4',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        html { scroll-behavior: smooth; }
+
+        .nav-scrolled {
+            background-color: rgba(15, 23, 42, 0.98) !important;
+            box-shadow: 0 4px 24px rgba(0,0,0,0.4);
+        }
+
+        .hero-overlay {
+            background: linear-gradient(135deg,
+                rgba(15, 23, 42, 0.88) 0%,
+                rgba(15, 23, 42, 0.55) 55%,
+                rgba(245, 158, 11, 0.18) 100%);
+        }
+
+        .service-card:hover .service-img {
+            transform: scale(1.06);
+        }
+
+        .text-gradient {
+            background: linear-gradient(135deg, #f59e0b, #fcd34d);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .card-hover {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 28px 56px rgba(0,0,0,0.15);
+        }
+
+        .pulse-dot {
+            animation: pulse-dot 2s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+        }
+        @keyframes pulse-dot {
+            0%   { box-shadow: 0 0 0 0 rgba(245,158,11,0.7); }
+            70%  { box-shadow: 0 0 0 10px rgba(245,158,11,0); }
+            100% { box-shadow: 0 0 0 0 rgba(245,158,11,0); }
+        }
+
+        input:focus, textarea:focus, select:focus {
+            border-color: #f59e0b;
+            box-shadow: 0 0 0 3px rgba(245,158,11,0.15);
+        }
+    </style>
+</head>
+<body class="bg-dark font-sans text-white antialiased">
+
+    <!-- ===== DEMO BANNER ===== -->
+    <div class="fixed top-0 left-0 right-0 z-[100] bg-amber-400 text-slate-900 text-center py-2 px-4 text-xs font-extrabold tracking-wide shadow-lg">
+        &#9888; DIES IST EIN UNVERBINDLICHER DESIGN-ENTWURF (DEMO-PROJEKT) &ndash; KEINE OFFIZIELLE WEBSITE
+    </div>
+
+    <!-- ===== NAVIGATION ===== -->
+    <nav id="navbar" class="fixed top-9 left-0 right-0 z-50 transition-all duration-300 bg-transparent">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <a href="#hero" class="flex items-center gap-3">
+                    <div class="w-10 h-10 bg-accent rounded-lg flex items-center justify-center shadow-lg shadow-amber-500/30">
+                        <i class="fas fa-bolt text-dark text-lg"></i>
+                    </div>
+                    <div class="leading-tight">
+                        <div class="font-extrabold text-base tracking-tight">Müller</div>
+                        <div class="text-accent text-xs font-bold tracking-wider uppercase">Elektrotechnik</div>
+                    </div>
+                </a>
+                <div class="hidden md:flex items-center gap-7">
+                    <a href="#leistungen" class="text-gray-300 hover:text-white transition-colors text-sm font-medium">Leistungen</a>
+                    <a href="#echeck"     class="text-gray-300 hover:text-white transition-colors text-sm font-medium">E-Check</a>
+                    <a href="#wallbox"    class="text-gray-300 hover:text-white transition-colors text-sm font-medium">Wallbox</a>
+                    <a href="#ueber"      class="text-gray-300 hover:text-white transition-colors text-sm font-medium">Über uns</a>
+                    <a href="#jobs"       class="text-gray-300 hover:text-white transition-colors text-sm font-medium">Jobs</a>
+                    <a href="tel:+495341998877"
+                       class="bg-accent hover:bg-accentl text-dark font-bold px-5 py-2.5 rounded-lg transition-all duration-200 hover:scale-105 text-sm flex items-center gap-2 shadow-lg shadow-amber-500/20">
+                        <i class="fas fa-phone text-xs"></i> Direkt anrufen
+                    </a>
+                </div>
+                <button id="menuBtn" class="md:hidden text-white p-2">
+                    <i class="fas fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+        <div id="mobileMenu" class="hidden md:hidden bg-dark2 border-t border-gray-800 px-4 py-5 flex flex-col gap-4">
+            <a href="#leistungen" class="text-gray-300 hover:text-accent transition-colors font-medium">Leistungen</a>
+            <a href="#echeck"     class="text-gray-300 hover:text-accent transition-colors font-medium">E-Check</a>
+            <a href="#wallbox"    class="text-gray-300 hover:text-accent transition-colors font-medium">Wallbox</a>
+            <a href="#ueber"      class="text-gray-300 hover:text-accent transition-colors font-medium">Über uns</a>
+            <a href="#jobs"       class="text-gray-300 hover:text-accent transition-colors font-medium">Jobs</a>
+            <a href="#kontakt"    class="text-gray-300 hover:text-accent transition-colors font-medium">Kontakt</a>
+            <a href="tel:+495341998877" class="bg-accent text-dark font-bold px-5 py-3 rounded-lg text-center">
+                <i class="fas fa-phone mr-2"></i>Direkt anrufen
+            </a>
+        </div>
+    </nav>
+
+    <!-- ===== HERO ===== -->
+    <section id="hero" class="relative min-h-screen flex items-center overflow-hidden">
+        <div class="absolute inset-0">
+            <img src="Bilder/mesut-cicen-ZPgetjPUuCU-unsplash.jpg"
+                 alt="Elektriker bei der Arbeit"
+                 class="w-full h-full object-cover">
+            <div class="hero-overlay absolute inset-0"></div>
+        </div>
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-32 pb-24">
+            <div class="max-w-3xl">
+                <div class="inline-flex items-center gap-2.5 bg-accent/15 border border-accent/35 backdrop-blur-sm rounded-full px-4 py-2 mb-7">
+                    <span class="w-2.5 h-2.5 bg-accent rounded-full pulse-dot flex-shrink-0"></span>
+                    <span class="text-accent text-sm font-semibold">Meisterbetrieb &middot; Innungsbetrieb seit 1971</span>
+                </div>
+                <h1 class="text-5xl sm:text-6xl md:text-7xl font-black leading-[1.05] mb-6 tracking-tight">
+                    Ihr Elektriker-<br>
+                    <span class="text-gradient">Meisterbetrieb</span><br>
+                    in Salzgitter
+                </h1>
+                <p class="text-xl text-gray-300 mb-10 max-w-xl leading-relaxed">
+                    Von der Elektroinstallation bis zur Wallbox &ndash;
+                    professionell, zuverlässig und mit über <strong class="text-white">50 Jahren Erfahrung</strong>.
+                    Familienbetrieb mit Meisterqualität.
+                </p>
+                <div class="flex flex-wrap gap-4">
+                    <a href="#kontakt"
+                       class="bg-accent hover:bg-accentl text-dark font-extrabold px-8 py-4 rounded-xl transition-all duration-300 hover:scale-105 flex items-center gap-2 text-lg shadow-xl shadow-amber-500/30">
+                        <i class="fas fa-paper-plane"></i>
+                        Jetzt Angebot anfragen
+                    </a>
+                    <a href="tel:+495341998877"
+                       class="bg-white/10 hover:bg-white/20 border border-white/25 backdrop-blur-sm text-white font-bold px-8 py-4 rounded-xl transition-all duration-300 flex items-center gap-2 text-lg">
+                        <i class="fas fa-phone"></i>
+                        Direkt anrufen
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-gray-500">
+            <span class="text-xs uppercase tracking-widest">Mehr entdecken</span>
+            <i class="fas fa-chevron-down animate-bounce"></i>
+        </div>
+    </section>
+
+    <!-- ===== TRUST BADGES ===== -->
+    <section class="bg-dark2 py-8 border-y border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                <div class="flex items-center gap-3">
+                    <div class="w-12 h-12 bg-accent/20 rounded-xl flex items-center justify-center flex-shrink-0">
+                        <i class="fas fa-award text-accent text-xl"></i>
+                    </div>
+                    <div>
+                        <div class="font-bold">Meisterbetrieb</div>
+                        <div class="text-gray-400 text-sm">Zertifizierte Qualität</div>
+                    </div>
+                </div>
+                <div class="flex items-center gap-3">
+                    <div class="w-12 h-12 bg-accent/20 rounded-xl flex items-center justify-center flex-shrink-0">
+                        <i class="fas fa-history text-accent text-xl"></i>
+                    </div>
+                    <div>
+                        <div class="font-bold">Seit 1971</div>
+                        <div class="text-gray-400 text-sm">Über 50 Jahre Erfahrung</div>
+                    </div>
+                </div>
+                <div class="flex items-center gap-3">
+                    <div class="w-12 h-12 bg-accent/20 rounded-xl flex items-center justify-center flex-shrink-0">
+                        <i class="fas fa-handshake text-accent text-xl"></i>
+                    </div>
+                    <div>
+                        <div class="font-bold">Innungsbetrieb</div>
+                        <div class="text-gray-400 text-sm">Mitglied der Innung</div>
+                    </div>
+                </div>
+                <div class="flex items-center gap-3">
+                    <div class="w-12 h-12 bg-accent/20 rounded-xl flex items-center justify-center flex-shrink-0">
+                        <i class="fas fa-graduation-cap text-accent text-xl"></i>
+                    </div>
+                    <div>
+                        <div class="font-bold">Ausbildungsbetrieb</div>
+                        <div class="text-gray-400 text-sm">Wir bilden aus</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== LEISTUNGEN ===== (helles Design) -->
+    <section id="leistungen" class="py-24 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <span class="text-accent font-semibold uppercase tracking-widest text-sm">Leistungen</span>
+                <h2 class="text-4xl md:text-5xl font-black mt-3 mb-4 text-gray-900">Was wir für Sie leisten</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto text-lg leading-relaxed">
+                    Vom Privathaushalt bis zum Industriebetrieb &ndash; wir liefern das komplette Spektrum moderner Elektrotechnik.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+                <!-- Karte 1: Elektroinstallation -->
+                <div class="service-card bg-white rounded-2xl overflow-hidden card-hover border border-gray-200 hover:border-accent/50 shadow-md transition-colors duration-300">
+                    <div class="h-52 overflow-hidden">
+                        <img src="Bilder/getty-images-7odA9utiMG4-unsplash.jpg"
+                             alt="Elektroinstallation"
+                             class="service-img w-full h-full object-cover transition-transform duration-500">
+                    </div>
+                    <div class="p-7">
+                        <div class="w-10 h-10 bg-accent/20 rounded-lg flex items-center justify-center mb-4">
+                            <i class="fas fa-plug text-accent"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2 text-gray-900">Elektroinstallation</h3>
+                        <p class="text-gray-600 text-sm leading-relaxed">
+                            Neu-, Umbau- und Sanierungsinstallationen im Privat- und Gewerbebau. Normgerecht, zukunftssicher und sauber ausgeführt.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Karte 2: Industriemontage -->
+                <div class="service-card bg-white rounded-2xl overflow-hidden card-hover border border-gray-200 hover:border-accent/50 shadow-md transition-colors duration-300">
+                    <div class="h-52 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?w=700&q=80&fit=crop"
+                             alt="Industriemontage"
+                             class="service-img w-full h-full object-cover transition-transform duration-500">
+                    </div>
+                    <div class="p-7">
+                        <div class="w-10 h-10 bg-accent/20 rounded-lg flex items-center justify-center mb-4">
+                            <i class="fas fa-industry text-accent"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2 text-gray-900">Industriemontage</h3>
+                        <p class="text-gray-600 text-sm leading-relaxed">
+                            Professionelle Montage elektrischer Anlagen in Industrie und Gewerbe &ndash; Schaltschrankbau, Antriebstechnik, Steuerungsanlagen.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Karte 3: Beleuchtungstechnik -->
+                <div class="service-card bg-white rounded-2xl overflow-hidden card-hover border border-gray-200 hover:border-accent/50 shadow-md transition-colors duration-300">
+                    <div class="h-52 overflow-hidden">
+                        <img src="Bilder/getty-images-fsBhBDjxT-4-unsplash.jpg"
+                             alt="Beleuchtungstechnik"
+                             class="service-img w-full h-full object-cover transition-transform duration-500">
+                    </div>
+                    <div class="p-7">
+                        <div class="w-10 h-10 bg-accent/20 rounded-lg flex items-center justify-center mb-4">
+                            <i class="fas fa-lightbulb text-accent"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2 text-gray-900">Beleuchtungstechnik</h3>
+                        <p class="text-gray-600 text-sm leading-relaxed">
+                            Moderne LED-Konzepte für innen und außen. Energieeffizient, langlebig und auf Ihre Räumlichkeiten abgestimmt.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Karte 4: E-Check -->
+                <div class="service-card bg-white rounded-2xl overflow-hidden card-hover border border-gray-200 hover:border-accent/50 shadow-md transition-colors duration-300">
+                    <div class="h-52 overflow-hidden">
+                        <img src="Bilder/toolmash-expo-PkHf7BUWbtk-unsplash.jpg"
+                             alt="E-Check"
+                             class="service-img w-full h-full object-cover transition-transform duration-500">
+                    </div>
+                    <div class="p-7">
+                        <div class="w-10 h-10 bg-accent/20 rounded-lg flex items-center justify-center mb-4">
+                            <i class="fas fa-shield-alt text-accent"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2 text-gray-900">E-Check</h3>
+                        <p class="text-gray-600 text-sm leading-relaxed">
+                            Offiziell geprüfte Sicherheit für Ihre Elektroanlage. VdS-anerkannt, mit schriftlichem Prüfprotokoll und oft versicherungsrelevant.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Karte 5: Wallbox -->
+                <div class="service-card bg-white rounded-2xl overflow-hidden card-hover border border-gray-200 hover:border-accent/50 shadow-md transition-colors duration-300">
+                    <div class="h-52 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1593941707882-a5bba14938c7?w=700&q=80&fit=crop"
+                             alt="Wallbox Installation"
+                             class="service-img w-full h-full object-cover transition-transform duration-500">
+                    </div>
+                    <div class="p-7">
+                        <div class="w-10 h-10 bg-accent/20 rounded-lg flex items-center justify-center mb-4">
+                            <i class="fas fa-charging-station text-accent"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2 text-gray-900">Wallbox Installation</h3>
+                        <p class="text-gray-600 text-sm leading-relaxed">
+                            Fachgerechte Montage und offizielle Anmeldung beim Netzbetreiber inklusive. Förderberatung auf Wunsch.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Karte 6: Smart Home -->
+                <div class="service-card bg-white rounded-2xl overflow-hidden card-hover border border-gray-200 hover:border-accent/50 shadow-md transition-colors duration-300">
+                    <div class="h-52 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1558002038-1055907df827?w=700&q=80&fit=crop"
+                             alt="Smart Home"
+                             class="service-img w-full h-full object-cover transition-transform duration-500">
+                    </div>
+                    <div class="p-7">
+                        <div class="w-10 h-10 bg-accent/20 rounded-lg flex items-center justify-center mb-4">
+                            <i class="fas fa-home text-accent"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2 text-gray-900">Smart Home</h3>
+                        <p class="text-gray-600 text-sm leading-relaxed">
+                            Intelligente Haussteuerung, smarte Beleuchtung und vernetzte Sicherheitssysteme &ndash; Ihr Zuhause auf dem neuesten Stand.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== E-CHECK ===== -->
+    <section id="echeck" class="py-24 bg-gradient-to-br from-amber-950/30 via-dark2 to-dark">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+
+                <div>
+                    <div class="inline-flex items-center gap-2 bg-red-500/15 border border-red-500/35 rounded-full px-4 py-2 mb-6">
+                        <i class="fas fa-exclamation-triangle text-red-400 text-sm"></i>
+                        <span class="text-red-300 text-sm font-semibold">Wichtige Sicherheitsinfo</span>
+                    </div>
+                    <h2 class="text-4xl md:text-5xl font-black mb-6 leading-tight">
+                        Kann Ihre Elektroanlage <span class="text-gradient">rechtzeitig abschalten</span>?
+                    </h2>
+                    <p class="text-gray-300 text-lg mb-8 leading-relaxed">
+                        Elektrische Anlagen veralten &ndash; oft ohne sichtbare Warnsignale. Der E-Check deckt Mängel auf,
+                        bevor es zu Schäden, Bränden oder Stromausfällen kommt.
+                    </p>
+                    <ul class="space-y-4 mb-10">
+                        <li class="flex items-start gap-3">
+                            <div class="w-6 h-6 bg-accent rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
+                                <i class="fas fa-check text-dark text-xs"></i>
+                            </div>
+                            <span class="text-gray-300">Prüfung nach DIN VDE &ndash; normkonform und lückenlos dokumentiert</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <div class="w-6 h-6 bg-accent rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
+                                <i class="fas fa-check text-dark text-xs"></i>
+                            </div>
+                            <span class="text-gray-300">VdS-anerkanntes Prüfzeichen &ndash; oft versicherungsrelevant</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <div class="w-6 h-6 bg-accent rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
+                                <i class="fas fa-check text-dark text-xs"></i>
+                            </div>
+                            <span class="text-gray-300">Für Privathaushalte, Vermieter und Gewerbetreibende</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <div class="w-6 h-6 bg-accent rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
+                                <i class="fas fa-check text-dark text-xs"></i>
+                            </div>
+                            <span class="text-gray-300">Schriftliches Prüfprotokoll als rechtssicherer Nachweis</span>
+                        </li>
+                    </ul>
+                    <a href="#kontakt"
+                       class="inline-flex items-center gap-2 bg-accent hover:bg-accentl text-dark font-extrabold px-8 py-4 rounded-xl transition-all duration-300 hover:scale-105 text-lg shadow-xl shadow-amber-500/25">
+                        <i class="fas fa-shield-alt"></i>
+                        E-Check jetzt anfragen
+                    </a>
+                </div>
+
+                <div class="relative">
+                    <div class="rounded-2xl overflow-hidden shadow-2xl shadow-amber-500/10">
+                        <img src="Bilder/getty-images-qjlkiFA70xQ-unsplash.jpg"
+                             alt="Elektriker prüft Sicherungskasten"
+                             class="w-full h-80 lg:h-[26rem] object-cover">
+                    </div>
+                    <div class="absolute -bottom-5 -left-5 bg-dark2 border border-gray-700 rounded-2xl p-4 shadow-2xl">
+                        <div class="flex items-center gap-3">
+                            <div class="w-12 h-12 bg-green-500/20 rounded-xl flex items-center justify-center">
+                                <i class="fas fa-check-circle text-green-400 text-2xl"></i>
+                            </div>
+                            <div>
+                                <div class="font-bold text-sm">VdS anerkannt</div>
+                                <div class="text-gray-400 text-xs">Geprüfte Sicherheit</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== WALLBOX ===== -->
+    <section id="wallbox" class="py-24 bg-dark">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+
+                <div class="relative order-2 lg:order-1">
+                    <div class="rounded-2xl overflow-hidden shadow-2xl shadow-cyan-500/10">
+                        <img src="https://images.unsplash.com/photo-1593941707882-a5bba14938c7?w=900&q=80&fit=crop"
+                             alt="Wallbox Elektroauto Laden"
+                             class="w-full h-80 lg:h-[26rem] object-cover">
+                    </div>
+                    <div class="absolute -top-5 -right-5 bg-dark2 border border-gray-700 rounded-2xl p-4 shadow-2xl">
+                        <div class="flex items-center gap-3">
+                            <div class="w-12 h-12 bg-cyan-500/20 rounded-xl flex items-center justify-center">
+                                <i class="fas fa-bolt text-cyan-400 text-2xl"></i>
+                            </div>
+                            <div>
+                                <div class="font-bold text-sm">Bis 22 kW</div>
+                                <div class="text-gray-400 text-xs">Ladeleistung möglich</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="order-1 lg:order-2">
+                    <span class="text-cyan-400 font-semibold uppercase tracking-widest text-sm">E-Mobilität</span>
+                    <h2 class="text-4xl md:text-5xl font-black mt-3 mb-6 leading-tight">
+                        Wallbox Installation <span class="text-gradient">&amp; Anmeldung</span>
+                    </h2>
+                    <p class="text-gray-300 text-lg mb-8 leading-relaxed">
+                        Wir installieren Ihre Wallbox fachgerecht und übernehmen die vollständige Anmeldung beim Netzbetreiber &ndash;
+                        inklusive Beratung zu Förderungsmöglichkeiten.
+                    </p>
+                    <div class="grid grid-cols-2 gap-4 mb-10">
+                        <div class="bg-dark2 rounded-xl p-5 border border-gray-800">
+                            <i class="fas fa-clipboard-check text-accent text-2xl mb-3"></i>
+                            <div class="font-semibold mb-1">Komplettservice</div>
+                            <div class="text-gray-400 text-sm">Von Beratung bis Anmeldung aus einer Hand</div>
+                        </div>
+                        <div class="bg-dark2 rounded-xl p-5 border border-gray-800">
+                            <i class="fas fa-euro-sign text-accent text-2xl mb-3"></i>
+                            <div class="font-semibold mb-1">Förderberatung</div>
+                            <div class="text-gray-400 text-sm">Aktuelle Programme optimal nutzen</div>
+                        </div>
+                        <div class="bg-dark2 rounded-xl p-5 border border-gray-800">
+                            <i class="fas fa-tools text-accent text-2xl mb-3"></i>
+                            <div class="font-semibold mb-1">Alle Hersteller</div>
+                            <div class="text-gray-400 text-sm">ABB, Keba, Mennekes, Porsche u. v. m.</div>
+                        </div>
+                        <div class="bg-dark2 rounded-xl p-5 border border-gray-800">
+                            <i class="fas fa-file-signature text-accent text-2xl mb-3"></i>
+                            <div class="font-semibold mb-1">Netzbetreiber</div>
+                            <div class="text-gray-400 text-sm">Offizielle Anmeldung inklusive</div>
+                        </div>
+                    </div>
+                    <a href="#kontakt"
+                       class="inline-flex items-center gap-2 bg-accent hover:bg-accentl text-dark font-extrabold px-8 py-4 rounded-xl transition-all duration-300 hover:scale-105 text-lg shadow-xl shadow-amber-500/25">
+                        <i class="fas fa-charging-station"></i>
+                        Wallbox anfragen
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== ÜBER UNS ===== (helles Design) -->
+    <section id="ueber" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+
+                <div>
+                    <span class="text-accent font-semibold uppercase tracking-widest text-sm">Über uns</span>
+                    <h2 class="text-4xl md:text-5xl font-black mt-3 mb-6 leading-tight text-gray-900">
+                        Familienbetrieb mit <span class="text-gradient">Tradition &amp; Leidenschaft</span>
+                    </h2>
+                    <p class="text-gray-700 text-lg mb-6 leading-relaxed">
+                        Seit 1971 steht Müller Elektrotechnik für handwerkliche Exzellenz in Salzgitter.
+                        Als Meisterbetrieb und Mitglied der Elektroinnung stehen wir für höchste Qualitätsstandards &ndash;
+                        und als Ausbildungsbetrieb investieren wir in die Fachkräfte von morgen.
+                    </p>
+                    <p class="text-gray-600 mb-8 leading-relaxed">
+                        Ob klassische Elektroinstallation, moderne Wallbox-Lösungen oder gewerbliche Industriemontage &ndash;
+                        unsere erfahrenen Meister und Gesellen sind mit Herzblut dabei.
+                    </p>
+                    <div class="grid grid-cols-3 gap-6 text-center">
+                        <div>
+                            <div class="text-4xl font-black text-accent">50+</div>
+                            <div class="text-gray-600 text-sm mt-1">Jahre Erfahrung</div>
+                        </div>
+                        <div>
+                            <div class="text-4xl font-black text-accent">100%</div>
+                            <div class="text-gray-600 text-sm mt-1">Meisterqualität</div>
+                        </div>
+                        <div>
+                            <div class="text-4xl font-black text-accent">&infin;</div>
+                            <div class="text-gray-600 text-sm mt-1">Kundenzufriedenheit</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="relative">
+                    <div class="rounded-2xl overflow-hidden shadow-2xl">
+                        <img src="Bilder/jimmy-nilsson-masth-U3GiK1u5j24-unsplash%20(2).jpg"
+                             alt="Traditionshandwerk Familienbetrieb"
+                             class="w-full h-80 lg:h-[26rem] object-cover">
+                    </div>
+                    <div class="absolute -bottom-5 -right-5 bg-white border border-gray-200 rounded-2xl p-5 shadow-2xl">
+                        <div class="flex items-center gap-3">
+                            <div class="w-14 h-14 bg-accent/20 rounded-xl flex items-center justify-center">
+                                <i class="fas fa-award text-accent text-2xl"></i>
+                            </div>
+                            <div>
+                                <div class="font-black text-base text-gray-900">Innungsbetrieb</div>
+                                <div class="text-accent text-sm font-semibold">seit 1971</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== JOBS ===== -->
+    <section id="jobs" class="py-24 bg-dark">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <span class="text-accent font-semibold uppercase tracking-widest text-sm">Karriere</span>
+                <h2 class="text-4xl md:text-5xl font-black mt-3 mb-4">Werde Teil unseres Teams</h2>
+                <p class="text-gray-400 max-w-2xl mx-auto text-lg">
+                    Wir suchen engagierte Fachkräfte, die mit uns die Elektrotechnik in Salzgitter voranbringen.
+                </p>
+            </div>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div class="rounded-2xl overflow-hidden shadow-2xl">
+                    <img src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?w=900&q=80&fit=crop"
+                         alt="Team Elektriker"
+                         class="w-full h-80 lg:h-96 object-cover">
+                </div>
+                <div class="bg-gradient-to-br from-accent/10 via-dark2 to-dark2 border border-accent/30 rounded-2xl p-8 lg:p-10">
+                    <div class="inline-flex items-center gap-2 bg-green-500/20 border border-green-500/40 rounded-full px-3 py-1.5 mb-5">
+                        <span class="w-2 h-2 bg-green-400 rounded-full animate-pulse"></span>
+                        <span class="text-green-400 text-xs font-semibold">Stelle sofort zu besetzen</span>
+                    </div>
+                    <h3 class="text-2xl font-black mb-1">Elektroniker / Elektroinstallateur (m/w/d)</h3>
+                    <p class="text-gray-400 mb-7 text-sm">Vollzeit &middot; Salzgitter &middot; Ab sofort</p>
+                    <div class="mb-7">
+                        <h4 class="font-bold text-accent mb-3 text-sm uppercase tracking-wide">Ihre Aufgaben</h4>
+                        <ul class="space-y-2.5 text-gray-300 text-sm">
+                            <li class="flex items-start gap-2.5">
+                                <i class="fas fa-chevron-right text-accent text-xs mt-1.5 flex-shrink-0"></i>
+                                Elektroinstallationen im Neubau und Bestand
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i class="fas fa-chevron-right text-accent text-xs mt-1.5 flex-shrink-0"></i>
+                                Wartung und Instandhaltung elektrischer Anlagen
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i class="fas fa-chevron-right text-accent text-xs mt-1.5 flex-shrink-0"></i>
+                                DGUV V3 Prüfungen (ehem. BGV A3)
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i class="fas fa-chevron-right text-accent text-xs mt-1.5 flex-shrink-0"></i>
+                                Installation von Wallboxen und PV-Anlagen
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="mb-8">
+                        <h4 class="font-bold text-accent mb-3 text-sm uppercase tracking-wide">Ihre Benefits</h4>
+                        <div class="grid grid-cols-2 gap-y-2.5 gap-x-4 text-sm text-gray-300">
+                            <div class="flex items-center gap-2"><i class="fas fa-gift text-accent text-xs w-3"></i> Weihnachtsgeld</div>
+                            <div class="flex items-center gap-2"><i class="fas fa-sun text-accent text-xs w-3"></i> Urlaubsgeld</div>
+                            <div class="flex items-center gap-2"><i class="fas fa-arrow-trend-up text-accent text-xs w-3"></i> Übertarifliche Bezahlung</div>
+                            <div class="flex items-center gap-2"><i class="fas fa-car text-accent text-xs w-3"></i> Firmenfahrzeug</div>
+                            <div class="flex items-center gap-2"><i class="fas fa-graduation-cap text-accent text-xs w-3"></i> Weiterbildungen</div>
+                            <div class="flex items-center gap-2"><i class="fas fa-users text-accent text-xs w-3"></i> Top Betriebsklima</div>
+                        </div>
+                    </div>
+                    <a href="mailto:info@elektrobau-mueller.de"
+                       class="inline-flex items-center justify-center gap-2 w-full bg-accent hover:bg-accentl text-dark font-extrabold py-4 rounded-xl transition-all duration-300 hover:scale-[1.02] text-lg shadow-xl shadow-amber-500/25">
+                        <i class="fas fa-envelope"></i>
+                        Jetzt bewerben
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== KONTAKT ===== -->
+    <section id="kontakt" class="py-24 bg-dark2">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <span class="text-accent font-semibold uppercase tracking-widest text-sm">Kontakt</span>
+                <h2 class="text-4xl md:text-5xl font-black mt-3 mb-4">Sprechen wir miteinander</h2>
+                <p class="text-gray-400 max-w-2xl mx-auto text-lg">Ob Beratung, Angebot oder Notfall &ndash; wir sind für Sie da.</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-16">
+                <a href="tel:+495341998877"
+                   class="bg-dark border border-gray-800 hover:border-accent/50 rounded-2xl p-8 text-center card-hover group">
+                    <div class="w-16 h-16 bg-accent/20 rounded-2xl flex items-center justify-center mx-auto mb-4 group-hover:bg-accent/30 transition-colors">
+                        <i class="fas fa-phone text-accent text-2xl"></i>
+                    </div>
+                    <h3 class="font-bold text-xl mb-2">Telefon</h3>
+                    <p class="text-gray-500 mb-3 text-sm">Mo&ndash;Fr: 7:30 &ndash; 17:00 Uhr</p>
+                    <span class="text-accent font-semibold">+49 (0) 5341 / 99 88 77</span>
+                </a>
+                <a href="mailto:info@mueller-elektro-demo.de"
+                   class="bg-dark border border-gray-800 hover:border-accent/50 rounded-2xl p-8 text-center card-hover group">
+                    <div class="w-16 h-16 bg-accent/20 rounded-2xl flex items-center justify-center mx-auto mb-4 group-hover:bg-accent/30 transition-colors">
+                        <i class="fas fa-envelope text-accent text-2xl"></i>
+                    </div>
+                    <h3 class="font-bold text-xl mb-2">E-Mail</h3>
+                    <p class="text-gray-500 mb-3 text-sm">Antwort innerhalb von 24 h</p>
+                    <span class="text-accent font-semibold text-sm">info@mueller-elektro-demo.de</span>
+                </a>
+                <div class="bg-dark border border-gray-800 rounded-2xl p-8 text-center">
+                    <div class="w-16 h-16 bg-accent/20 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-map-marker-alt text-accent text-2xl"></i>
+                    </div>
+                    <h3 class="font-bold text-xl mb-2">Adresse</h3>
+                    <p class="text-gray-500 mb-3 text-sm">Unser Standort in Salzgitter</p>
+                    <span class="text-accent font-semibold">Musterstraße 1<br>38239 Salzgitter</span>
+                </div>
+            </div>
+            <div class="max-w-2xl mx-auto">
+                <div class="bg-dark border border-gray-800 rounded-2xl p-8 md:p-12">
+                    <h3 class="text-2xl font-black mb-8 text-center">Angebot anfragen</h3>
+                    <form class="space-y-6" onsubmit="return false;">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-400 mb-2">Vorname</label>
+                                <input type="text" placeholder="Max"
+                                       class="w-full bg-dark2 border border-gray-700 rounded-xl px-4 py-3 text-white placeholder-gray-600 outline-none transition-all">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-400 mb-2">Nachname</label>
+                                <input type="text" placeholder="Mustermann"
+                                       class="w-full bg-dark2 border border-gray-700 rounded-xl px-4 py-3 text-white placeholder-gray-600 outline-none transition-all">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-400 mb-2">Telefon / E-Mail</label>
+                            <input type="text" placeholder="+49 ... oder name@email.de"
+                                   class="w-full bg-dark2 border border-gray-700 rounded-xl px-4 py-3 text-white placeholder-gray-600 outline-none transition-all">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-400 mb-2">Gewünschte Leistung</label>
+                            <select class="w-full bg-dark2 border border-gray-700 rounded-xl px-4 py-3 text-white outline-none transition-all cursor-pointer">
+                                <option value="">Bitte auswählen...</option>
+                                <option>Elektroinstallation</option>
+                                <option>E-Check</option>
+                                <option>Wallbox</option>
+                                <option>Beleuchtungstechnik</option>
+                                <option>Industriemontage</option>
+                                <option>Smart Home</option>
+                                <option>Sonstiges</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-400 mb-2">Ihre Nachricht</label>
+                            <textarea rows="4" placeholder="Beschreiben Sie kurz Ihr Anliegen..."
+                                      class="w-full bg-dark2 border border-gray-700 rounded-xl px-4 py-3 text-white placeholder-gray-600 outline-none transition-all resize-none"></textarea>
+                        </div>
+                        <button type="submit"
+                                class="w-full bg-accent hover:bg-accentl text-dark font-extrabold py-4 rounded-xl transition-all duration-300 hover:scale-[1.02] text-lg shadow-xl shadow-amber-500/25 flex items-center justify-center gap-2">
+                            <i class="fas fa-paper-plane"></i>
+                            Anfrage absenden
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="bg-dark border-t border-gray-800 py-14">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10 mb-10">
+                <div>
+                    <div class="flex items-center gap-3 mb-5">
+                        <div class="w-10 h-10 bg-accent rounded-lg flex items-center justify-center">
+                            <i class="fas fa-bolt text-dark text-lg"></i>
+                        </div>
+                        <div class="leading-tight">
+                            <div class="font-extrabold text-base">Müller</div>
+                            <div class="text-accent text-xs font-bold uppercase tracking-wider">Elektrotechnik</div>
+                        </div>
+                    </div>
+                    <p class="text-gray-500 text-sm leading-relaxed">
+                        Meistergeführter Familienbetrieb und Innungsbetrieb seit 1971.
+                        Ihr zuverlässiger Elektriker-Partner in Salzgitter.
+                    </p>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-5 text-sm uppercase tracking-wide text-gray-300">Leistungen</h4>
+                    <ul class="space-y-2.5 text-gray-500 text-sm">
+                        <li><a href="#leistungen" class="hover:text-accent transition-colors">Elektroinstallation</a></li>
+                        <li><a href="#leistungen" class="hover:text-accent transition-colors">Industriemontage</a></li>
+                        <li><a href="#leistungen" class="hover:text-accent transition-colors">Beleuchtungstechnik</a></li>
+                        <li><a href="#echeck"     class="hover:text-accent transition-colors">E-Check</a></li>
+                        <li><a href="#wallbox"    class="hover:text-accent transition-colors">Wallbox Installation</a></li>
+                        <li><a href="#leistungen" class="hover:text-accent transition-colors">Smart Home</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-5 text-sm uppercase tracking-wide text-gray-300">Kontakt</h4>
+                    <div class="space-y-3 text-gray-500 text-sm">
+                        <div class="flex items-center gap-2.5">
+                            <i class="fas fa-map-marker-alt text-accent w-4 flex-shrink-0"></i>
+                            Musterstraße 1, 38239 Salzgitter
+                        </div>
+                        <div class="flex items-center gap-2.5">
+                            <i class="fas fa-phone text-accent w-4 flex-shrink-0"></i>
+                            +49 (0) 5341 / 99 88 77
+                        </div>
+                        <div class="flex items-center gap-2.5">
+                            <i class="fas fa-envelope text-accent w-4 flex-shrink-0"></i>
+                            info@mueller-elektro-demo.de
+                        </div>
+                        <div class="flex items-center gap-2.5">
+                            <i class="fas fa-clock text-accent w-4 flex-shrink-0"></i>
+                            Mo&ndash;Fr: 7:30 &ndash; 17:00 Uhr
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-gray-600 text-sm">
+                <span>&copy; 2024 Müller Elektrotechnik (Demo-Projekt) &mdash; Kein offizielles Angebot.</span>
+                <div class="flex gap-6">
+                    <a href="#" class="hover:text-gray-400 transition-colors">Impressum</a>
+                    <a href="#" class="hover:text-gray-400 transition-colors">Datenschutz</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===== SCRIPTS ===== -->
+    <script>
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            navbar.classList.toggle('nav-scrolled', window.scrollY > 60);
+        }, { passive: true });
+
+        const menuBtn    = document.getElementById('menuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        menuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+        mobileMenu.querySelectorAll('a').forEach(a => {
+            a.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+    </script>
+</body>
+</html>
